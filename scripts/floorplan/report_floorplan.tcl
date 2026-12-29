@@ -38,6 +38,25 @@ puts $fp "Row count: [llength [$block getRows]]"
 puts $fp "Instance count: [llength [$block getInsts]]"
 puts $fp "Block terminals: [llength [$block getBTerms]]"
 
+set tap_count 0
+set endcap_count 0
+
+foreach inst [$block getInsts] {
+
+    set master [[$inst getMaster] getName]
+
+    if {$master eq "sky130_fd_sc_hd__tapvpwrvgnd_1"} {
+        incr tap_count
+    }
+
+    if {$master eq "sky130_fd_sc_hd__decap_3"} {
+        incr endcap_count
+    }
+}
+
+puts $fp "Tapcell count: $tap_count"
+puts $fp "Boundary cell count: $endcap_count"
+
 close $fp
 
 # Export DEF for additional inspection
