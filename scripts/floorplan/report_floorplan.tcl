@@ -60,6 +60,7 @@ puts $fp "Boundary cell count: $endcap_count"
 close $fp
 
 # Export DEF for additional inspection
-write_def $results_dir/initial_floorplan.def
+#write_def $results_dir/initial_floorplan.def
+write_def $results_dir/floorplan_with_physical_cells.def
 
 exit
