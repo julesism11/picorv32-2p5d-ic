@@ -1,0 +1,48 @@
+name: Multi-Die RTL Simulation
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        latency: [1, 2, 4, 8]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile RTL
+        run: |
+          iverilog -g2012 \
+            -s tb_system_top \
+            -Ptb_system_top.RESPONSE_LATENCY=${{ matrix.latency }} \
+            -o simv \
+            rtl/picorv32.v \
+            rtl/compute_die.v \
+            rtl/memory_die.v \
+            rtl/system_top.v \
+            testbench/tb_system_top.v
+
+      - name: Run simulation
+        run: |
+          vvp simv
+
+      - name: Upload waveform
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: waveform-latency-${{ matrix.latency }}
+          path: waveform.vcd
