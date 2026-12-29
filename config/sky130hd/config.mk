@@ -35,3 +35,6 @@ export CORE_UTILIZATION = 50
 export CORE_ASPECT_RATIO = 1.0
 export CORE_MARGIN = 5
 export PLACE_DENSITY = 0.60
+
+# Physical cell insertion
+export TAPCELL_TCL = /project/scripts/floorplan/tapcell.tcl
