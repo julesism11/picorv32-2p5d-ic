@@ -6,7 +6,8 @@ set reports_dir /output/reports/sky130hd/$design/base
 file mkdir $reports_dir
 
 # Read initial floorplan
-read_db $results_dir/2_1_floorplan.odb
+#read_db $results_dir/2_1_floorplan.odb
+read_db $results_dir/2_3_floorplan_tapcell.odb
 
 set block [ord::get_db_block]
 
