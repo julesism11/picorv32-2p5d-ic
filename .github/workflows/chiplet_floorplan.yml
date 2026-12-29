@@ -1,0 +1,63 @@
+name: Chiplet Floorplan - SKY130HD
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  floorplan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        chiplet:
+          - compute_die
+          - memory_die
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create build directory
+        run: mkdir -p build
+
+      - name: Pull ORFS Docker image
+        run: docker pull openroad/orfs:latest
+
+      - name: Generate initial floorplan
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/project:ro" \
+            -v "$GITHUB_WORKSPACE/build:/output" \
+            -e CHIPLET="${{ matrix.chiplet }}" \
+            -w /OpenROAD-flow-scripts \
+            --entrypoint /bin/bash \
+            openroad/orfs:latest \
+            -c '
+              set -e
+              set -o pipefail
+
+              source ./env.sh
+              cd flow
+
+              make \
+                DESIGN_CONFIG=/project/config/sky130hd/config.mk \
+                WORK_HOME=/output \
+                CHIPLET=$CHIPLET \
+                NUM_CORES=2 \
+                /output/results/sky130hd/$CHIPLET/base/2_1_floorplan.odb
+
+              openroad -exit \
+                /project/scripts/floorplan/report_floorplan.tcl
+            '
+
+      - name: Upload floorplan artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: floorplan-${{ matrix.chiplet }}
+          path: build/
