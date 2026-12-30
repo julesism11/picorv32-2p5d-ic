@@ -38,3 +38,6 @@ export PLACE_DENSITY = 0.60
 
 # Physical cell insertion
 export TAPCELL_TCL = /project/scripts/floorplan/tapcell.tcl
+
+# Power distribution network
+export PDN_TCL = /project/scripts/floorplan/pdn.tcl
