@@ -7,7 +7,8 @@ file mkdir $reports_dir
 
 # Read initial floorplan
 #read_db $results_dir/2_1_floorplan.odb
-read_db $results_dir/2_3_floorplan_tapcell.odb
+#read_db $results_dir/2_3_floorplan_tapcell.odb
+read_db $results_dir/2_4_floorplan_pdn.odb
 
 set block [ord::get_db_block]
 
@@ -61,6 +62,7 @@ close $fp
 
 # Export DEF for additional inspection
 #write_def $results_dir/initial_floorplan.def
-write_def $results_dir/floorplan_with_physical_cells.def
+#write_def $results_dir/floorplan_with_physical_cells.def
+write_def $results_dir/floorplan_with_pdn.def
 
 exit
