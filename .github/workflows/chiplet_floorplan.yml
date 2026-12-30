@@ -49,7 +49,7 @@ jobs:
                 WORK_HOME=/output \
                 CHIPLET=$CHIPLET \
                 NUM_CORES=2 \
-                /output/results/sky130hd/$CHIPLET/base/2_3_floorplan_tapcell.odb
+                /output/results/sky130hd/$CHIPLET/base/2_4_floorplan_pdn.odb
 
               openroad -exit \
                 /project/scripts/floorplan/report_floorplan.tcl
