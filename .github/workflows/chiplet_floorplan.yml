@@ -53,6 +53,10 @@ jobs:
 
               openroad -exit \
                 /project/scripts/floorplan/report_floorplan.tcl
+
+              bash /project/scripts/package/run_bump_insert.sh \
+              "$CHIPLET" \
+              /output/results/sky130hd/$CHIPLET/base/2_4_floorplan_pdn.odb
             '
 
       - name: Upload floorplan artifacts
