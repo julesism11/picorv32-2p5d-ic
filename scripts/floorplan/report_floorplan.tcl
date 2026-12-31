@@ -1,7 +1,7 @@
 set design $::env(CHIPLET)
 
-set results_dir /output/results/sky130hd/$design/base
-set reports_dir /output/reports/sky130hd/$design/base
+set results_dir /output/results/sky130hd/$design/rdl
+set reports_dir /output/reports/sky130hd/$design/rdl
 
 file mkdir $reports_dir
 
