@@ -67,6 +67,14 @@ jobs:
           
               openroad -exit \
                 /project/scripts/floorplan/report_floorplan.tcl
+
+              bash /project/scripts/package/run_bump_insert.sh \
+              "$CHIPLET" \
+              /output/results/sky130hd/$CHIPLET/rdl/2_4_floorplan_pdn.odb
+
+              bash /project/scripts/package/run_bump_assign.sh \
+              "$CHIPLET" \
+              /output/results/sky130hd/$CHIPLET/rdl/2_5_floorplan_bumps.odb
           
             '
 
