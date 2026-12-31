@@ -1,1 +1,41 @@
+name: RDL Technology Check
 
+on:
+  workflow_dispatch:
+
+jobs:
+  check-rdl:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate and validate extended technology LEF
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          docker run --rm --platform linux/amd64 \
+            -v "$GITHUB_WORKSPACE:/project:ro" \
+            -v "$GITHUB_WORKSPACE/output:/output" \
+            --entrypoint /bin/bash \
+            openroad/orfs:latest -c '
+              set -eo pipefail
+              cd /OpenROAD-flow-scripts
+              source env.sh
+              export RDL_TECH_LEF=/output/tech/sky130hd_rdl.tlef
+              python3 /project/scripts/package/extend_tech_lef.py \
+                /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef \
+                "$RDL_TECH_LEF"
+              openroad -exit /project/scripts/package/check_rdl_tech.tcl 2>&1 \
+                | tee /output/tech/rdl_tech_check.log
+              grep -q "^RDL_TECH_CHECK: PASS$" /output/tech/rdl_tech_check.log
+            '
+
+      - name: Upload technology check artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sky130hd-rdl-technology
+          path: output/tech/
+          if-no-files-found: warn
