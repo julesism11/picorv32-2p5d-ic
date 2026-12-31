@@ -3,18 +3,19 @@ BUSBITCHARS "[]" ;
 DIVIDERCHAR "/" ;
 
 MACRO MICRO_BUMP
-  CLASS COVER BUMP ;
-  ORIGIN 0 0 ;
-  SIZE 15 BY 15 ;
-  SYMMETRY X Y ;
-  PIN PAD
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met5 ;
-      RECT 2.5 2.5 12.5 12.5 ;
-    END
-  END PAD
-END MICRO_BUMP
+    CLASS COVER BUMP ;
+    ORIGIN 0 0 ;
+    SIZE 15 BY 15 ;
+    SYMMETRY X Y ;
 
+    PIN PAD
+        DIRECTION INOUT ;
+        USE SIGNAL ;
+        PORT
+            LAYER RDL1 ;
+            RECT 2.5 2.5 12.5 12.5 ;
+        END
+    END PAD
+
+END MICRO_BUMP
 END LIBRARY
