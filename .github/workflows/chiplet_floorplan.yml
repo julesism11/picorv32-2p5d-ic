@@ -75,6 +75,10 @@ jobs:
               bash /project/scripts/package/run_bump_assign.sh \
               "$CHIPLET" \
               /output/results/sky130hd/$CHIPLET/rdl/2_5_floorplan_bumps.odb
+
+              bash /project/scripts/package/run_pg_bump_connect.sh \
+              "$CHIPLET" \
+              /output/results/sky130hd/$CHIPLET/rdl/2_6_floorplan_bump_nets.odb
           
             '
 
