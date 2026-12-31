@@ -1,4 +1,4 @@
-name: RDL Technology Check
+name: Chiplet RDL Floorplan
 
 on:
   workflow_dispatch:
