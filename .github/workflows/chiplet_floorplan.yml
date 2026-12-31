@@ -44,23 +44,29 @@ jobs:
               source ./env.sh
               cd flow
 
+              export RDL_TECH_LEF=/output/tech/sky130hd_rdl.tlef
+
+              python3 /project/scripts/package/extend_tech_lef.py \
+              /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef \
+              "$RDL_TECH_LEF"
+
               make \
-                DESIGN_CONFIG=/project/config/sky130hd/config.mk \
-                WORK_HOME=/output \
-                CHIPLET=$CHIPLET \
-                NUM_CORES=2 \
-                /output/results/sky130hd/$CHIPLET/base/2_4_floorplan_pdn.odb
+              DESIGN_CONFIG=/project/config/sky130hd/config.mk \
+              WORK_HOME=/output \
+              CHIPLET=$CHIPLET \
+              NUM_CORES=2 \
+              FLOW_VARIANT=rdl \
+              TECH_LEF="$RDL_TECH_LEF" \
+              MAX_ROUTING_LAYER=met5 \
+              /output/results/sky130hd/$CHIPLET/rdl/2_4_floorplan_pdn.odb
+
+              export RDL_CHECK_ODB=/output/results/sky130hd/$CHIPLET/rdl/2_4_floorplan_pdn.odb
 
               openroad -exit \
+              /project/scripts/package/check_rdl_tech.tcl
+          
+              openroad -exit \
                 /project/scripts/floorplan/report_floorplan.tcl
-
-              bash /project/scripts/package/run_bump_insert.sh \
-              "$CHIPLET" \
-              /output/results/sky130hd/$CHIPLET/base/2_4_floorplan_pdn.odb
-
-              bash /project/scripts/package/run_bump_assign.sh \
-              "$CHIPLET" \
-              /output/results/sky130hd/$CHIPLET/base/2_5_floorplan_bumps.odb
           
             '
 
