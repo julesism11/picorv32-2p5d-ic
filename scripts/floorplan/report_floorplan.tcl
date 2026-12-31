@@ -1,10 +1,11 @@
 set design $::env(CHIPLET)
 
-set variant base
+#set variant base
+set variant rdl
 
-if {[info exists ::env(FLOW_VARIANT)]} {
-    set variant $::env(FLOW_VARIANT)
-}
+#if {[info exists ::env(FLOW_VARIANT)]} {
+#    set variant $::env(FLOW_VARIANT)
+#}
 
 set results_dir /output/results/sky130hd/$design/$variant
 set reports_dir /output/reports/sky130hd/$design/$variant
