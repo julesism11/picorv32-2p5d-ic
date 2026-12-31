@@ -57,6 +57,11 @@ jobs:
               bash /project/scripts/package/run_bump_insert.sh \
               "$CHIPLET" \
               /output/results/sky130hd/$CHIPLET/base/2_4_floorplan_pdn.odb
+
+              bash /project/scripts/package/run_bump_assign.sh \
+              "$CHIPLET" \
+              /output/results/sky130hd/$CHIPLET/base/2_5_floorplan_bumps.odb
+          
             '
 
       - name: Upload floorplan artifacts
